@@ -1,92 +1,58 @@
-%Schriftgr"osse, Layout, Papierformat, Art des Dokumentes
-\documentclass[10pt,a4paper,fleqn,headsepline,footsepline]{scrartcl}
-%Einstellungen der Seitenränder
-\usepackage[left=0.8cm,right=0.8cm,top=0.5cm,bottom=0.5cm,includeheadfoot]{geometry}
-% Sprache, Zeichensatz, packages
-\usepackage[UTF8]{inputenc}
-\usepackage[ngerman]{babel,varioref}
-\usepackage{amssymb,amsmath,graphicx,xcolor,lastpage,wrapfig,verbatim}
-\usepackage{tabularx,longtable}
-\usepackage{multicol}
-\usepackage{rotating}
-\usepackage{floatflt}
-\usepackage{array}
-\usepackage{scrlayer-scrpage}
-\usepackage{multirow,multicol}
-\usepackage{trfsigns, trsym}
-\usepackage{tikz}
-\usepackage{circuitikz}
-\usepackage{afterpage}
-
-% Zum Bilder einfach in Tabellen einfügen (valign=t)
-\usepackage[export]{adjustbox}
-%
-\setkomafont{pageheadfoot}{\footnotesize}
-%
-%
-\RedeclareSectionCommands[
-  beforeskip=.2\baselineskip,
-  afterskip=.2\baselineskip
-]{section,subsection,subsubsection,paragraph}
-
-\definecolor{pgrey}{rgb}{0.2,0.2,0.2}
-\definecolor{black}{rgb}{0,0,0}
-\definecolor{red}{rgb}{1,0,0}
-\definecolor{white}{rgb}{1,1,1}
-\definecolor{grey}{rgb}{0.8,0.8,0.8}
-\definecolor{green}{rgb}{0,.8,0.05}
-\definecolor{brown}{rgb}{0.603,0,0}
-
-\DeclareMathOperator{\sinc}{sinc}
-\DeclareMathOperator{\sgn}{sgn}
-\DeclareMathOperator{\Real}{Re}
-\DeclareMathOperator{\Imag}{Im}
-%\DeclareMathOperator{\e}{e}
-\DeclareMathOperator{\cov}{cov}
-\DeclareMathOperator{\PolyGrad}{PolyGrad}
-
-\newcommand{\HRule}{\noindent\rule{\linewidth}{1pt}}
-%
-\newcommand{\myparagraph}[1]{\paragraph{#1}\mbox{}\\\nopagebreak}
-\newcommand{\formelbuch}[1]{$\quad{\textcolor{pgrey}{\mbox{\small{S#1}}}}$}
-\newcommand{\hartl}[1]{$\quad{\textcolor{pgrey}{\mbox{\small{S#1}}}}$}
-
-
-\newcommand*{\diff}{\mathop{}\!\mathrm{d}}
-\newcommand{\FT}
-{
-\begin{picture}(1,0.5)
-\put(0.2,0.1){\circle{0.14}}\put(0.27,0.1){\line(1,0){0.5}}\put(0.77,0.1){\circle*{0.14}}
-\end{picture}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Makros & anderer Low-Level bastel %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\makeatletter
+%% Makros für Titel, Autor und Datum 
+%% Dank diesem Makro stehen Titel, Autor und Datum überall im Dokument zur verfügung
+%% Date hat zudem den Default-Wert \today
+\def\@Title{}
+\def\@Author{}
+\def\@Date{\today}
+\newcommand{\Title}{\@Title}
+\newcommand{\Author}{\@Author}
+\newcommand{\Date}{\@Date}
+% Tolerant defaults: documents using the old \titleinfo/\authorinfo
+% convention (or none at all) must not make the page head die with
+% "No \title given"; an explicit \title/\author call still wins because it
+% (re)defines \@title/\@author afterwards.
+\def\@title{\ifdefined\titleinfo\titleinfo\fi}
+\def\@author{\ifdefined\authorinfo\authorinfo\fi}
+\AtBeginDocument{%
+  \let\@Title\@title
+  \let\@Author\@author
+  \let\@Date\@date
 }
 
-\newcommand{\IFT}
-{
-\begin{picture}(1,0.5)
-\put(0.2,0.1){\circle*{0.14}}\put(0.27,0.1){\line(1,0){0.45}}\put(0.77,0.1){\circle{0.14}}
-\end{picture}
+%% Makros für den Arraystretch (bei uns meist in Tabellen genutzt, welche Formeln enthalten)
+% Default Value
+\def\@ArrayStretchDefault{1} % Entspricht der Voreinstellung von Latex
+
+% Setzt einen neuen Wert für den arraystretch
+\newcommand{\setArrayStretch}[1]{\renewcommand{\arraystretch}{#1}}
+
+% Setzt den arraystretch zurück auf den default wert
+\newcommand{\resetArrayStretch}{\renewcommand{\arraystretch}{\@ArrayStretchDefault}}
+
+% Makro zum setzten des Default arraystretch. Kann nur in der Präambel verwendet werden.
+\newcommand{\setDefaultArrayStretch}[1]{%
+	\AtBeginDocument{%
+		\def\@ArrayStretchDefault{#1}
+		\renewcommand{\arraystretch}{#1}
+	}
 }
+\makeatother
 
 
-\newcommand{\arraystretchOriginal}{1.3} %%1.5
-\renewcommand{\arraystretch}{\arraystretchOriginal}
+%%%%%%%%%%%%%%%%%%%%%%%
+%% Wichtige Packages %%
+%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[utf8]{inputenc} % UTF-8 unterstützung
+\usepackage[english, ngerman]{babel} % Silbentrennung
+%\usepackage[automark]{scrpage2} % Header und Footer
+\usepackage[automark]{scrlayer-scrpage} %Ersatz für scrpage2 welches veraltet ist
+\usepackage{tabularx}
 
-
-\newcolumntype{L}[1]{>{\raggedright\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
-\newcolumntype{C}[1]{>{\centering\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
-\newcolumntype{R}[1]{>{\raggedleft\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
-
-
-\author{\authorinfo}
-\title{\titleinfo}
-%
-%Kopf- und Fusszeile
-%
-\lohead*{\titleinfo}
-\rohead*{\today}
-\lofoot*{\authorinfo}
-\cofoot*{\includegraphics[width=1.6cm]{header/small.png}}
-\rofoot*{Seite \thepage { }von \pageref{LastPage}}
-%
-\pagestyle{scrheadings}
-
+% Für Abbildungen mit mehreren kleinen Bilder
+% Doku: http://www.ctan.org/tex-archive/macros/latex/contrib/caption/
+\usepackage[justification=centering]{caption}
+\usepackage{subcaption}

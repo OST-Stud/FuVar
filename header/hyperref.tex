@@ -1,0 +1,22 @@
+\ifx\GUARDhyperref\undefined
+\def\GUARDhyperref{}
+
+\input{header/hsrColors}
+
+\makeatletter
+\@ifpackageloaded{hyperref}{}{\usepackage[plainpages=false,pdfpagelabels]{hyperref}}
+\makeatother
+\hypersetup{
+  pdfstartview={FitH}, % fits the width of the page to the window
+  pdfauthor={\Author},
+  pdfcreator={\Author},
+  pdfproducer={\Author},
+  pdftitle={\Title},
+  colorlinks=true,
+  linkcolor=HSRBlue,
+  citecolor=HSRReed,
+  filecolor=HSRLake,
+  urlcolor=HSRHematite
+}
+
+\fi
